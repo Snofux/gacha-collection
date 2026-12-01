@@ -1,0 +1,375 @@
+/* GACHA PASTEL — CSS propre
+   Compatible avec le widget existant : HTML / JS / FIELDS inchangés.
+   Capsule non étirée, texte plus grand, cadre de récompense d'origine.
+*/
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0; width: 100%; height: 100%;
+  background: transparent; overflow: hidden;
+  font-family: Nunito, "Trebuchet MS", sans-serif;
+}
+.gacha-widget {
+  width: 100%; height: 100%;
+  display: flex; justify-content: center; align-items: center;
+  overflow: hidden; pointer-events: auto;
+}
+.machine-stage {
+  position: relative; isolation: isolate; user-select: none;
+  width: min(100%, calc(100vh * 573 / 773));
+  aspect-ratio: 573 / 773; pointer-events: auto;
+}
+.machine-base {
+  position: relative; z-index: 3;
+  width: 100%; height: 100%; display: block; pointer-events: none;
+}
+.chute {
+  position: absolute; z-index: 1;
+  width: 28%; height: 16.4%; left: 36%; top: 79.7%;
+  object-fit: fill; pointer-events: none;
+  border-radius: 45% 45% 15% 15%;
+}
+.dome-balls {
+  position: absolute; inset: 0; z-index: 4;
+  pointer-events: none; overflow: visible;
+}
+.dome-balls .ball {
+  position: absolute; width: 19%; height: auto;
+  transform: rotate(var(--angle, 0deg));
+  transform-origin: 50% 75%;
+  filter: drop-shadow(0 2px 2px #d18d3b55);
+}
+.dome-balls .ball-1 { left: 19%; top: 34%; --angle: -24deg; z-index: 1; }
+.dome-balls .ball-2 { left: 37%; top: 29%; --angle: 17deg; z-index: 1; }
+.dome-balls .ball-3 { left: 55%; top: 34%; --angle: 28deg; z-index: 1; }
+.dome-balls .ball-4 { left: 13%; top: 42%; --angle: -34deg; z-index: 2; }
+.dome-balls .ball-5 { left: 29%; top: 40%; --angle: 26deg; z-index: 2; }
+.dome-balls .ball-6 { left: 46%; top: 40%; --angle: -18deg; z-index: 2; }
+.dome-balls .ball-7 { left: 64%; top: 42%; --angle: 22deg; z-index: 2; }
+.dome-balls .ball-8 { left: 23%; top: 48%; --angle: 30deg; z-index: 3; }
+.dome-balls .ball-9 { left: 41%; top: 48%; --angle: -15deg; z-index: 3; }
+.dome-balls .ball-10 { left: 58%; top: 48%; --angle: 22deg; z-index: 3; }
+/* Compatibilité éventuelle avec d'anciens noms de capsules. */
+.ball-a { left: 17%; top: 20%; transform: rotate(-18deg); }
+.ball-b { left: 37%; top: 14%; transform: rotate(28deg); }
+.ball-c { left: 58%; top: 23%; transform: rotate(-35deg); }
+.ball-d { left: 28%; top: 34%; transform: rotate(20deg); }
+.ball-e { left: 51%; top: 36%; transform: rotate(-12deg); }
+.lever {
+  position: absolute; z-index: 5;
+  width: 20%; left: 40%; top: 71.3%;
+  transform-origin: center; cursor: pointer;
+  filter: drop-shadow(0 2px 2px #8f562a55);
+  transition: filter .2s;
+}
+.lever:hover { filter: brightness(1.08) drop-shadow(0 2px 3px #8f562a77); }
+.falling-ball {
+  position: absolute; z-index: 2;
+  width: 18%; left: 41%; top: 72%;
+  opacity: 0; pointer-events: none;
+}
+.test-draw {
+  position: absolute; z-index: 9999; top: 2%; right: 2%;
+  padding: 7px 12px; border: 2px solid #fff4cf;
+  border-radius: 20px; background: #f49a54; color: white;
+  font: 700 13px Nunito, Arial, sans-serif;
+  cursor: pointer; touch-action: manipulation; pointer-events: auto;
+  box-shadow: 0 2px 8px #8c562766;
+}
+.test-draw:hover { background: #e77f35; }
+.machine-stage.playing .test-draw { opacity: .5; pointer-events: none; }
+.gacha-status {
+  position: absolute; z-index: 9998; top: 8%; right: 2%;
+  max-width: 55%; padding: 4px 8px;
+  border-radius: 9px; background: #fff5d9ee; color: #86532e;
+  font: 700 11px Arial, sans-serif;
+  text-align: right; pointer-events: none;
+}
+
+/* Carte standard (au cas où le HTML l'utilise en dehors de la révélation). */
+.reward-result {
+  position: absolute; z-index: 8;
+  left: 9%; right: 9%; bottom: 1%;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px; padding: 7px 10px;
+  max-height: 35%; overflow: hidden;
+  border: 2px solid #fff2b8; border-radius: 18px;
+  background: #fff4d9f0; color: #a35b25;
+  text-align: center; font-size: clamp(10px, 2.3vw, 18px);
+  text-shadow: 0 1px #fff;
+  opacity: 0; transform: translateY(10px);
+  pointer-events: none;
+}
+.reward-result strong {
+  display: block; color: #d27b2f;
+  font-size: 1.2em; overflow-wrap: anywhere;
+}
+.result-image {
+  display: none;
+  width: 90px; max-width: 50%;
+  height: 90px; max-height: 13vh;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px #ad7c5480);
+}
+.result-image.has-image { display: block; }
+.machine-stage.show-result .reward-result {
+  animation: result-in .45s ease-out forwards;
+}
+
+/* GRANDE CAPSULE : deux moitiés d'une seule image.
+   IMPORTANT : le ratio de la scène est 573/773.
+   32% de largeur pour chaque moitié => image complète de 64% de largeur.
+   Hauteur calculée pour obtenir une image complète CARRÉE, sans l'étirer.
+   Les deux demi-images restent raccordées au centre avant ouverture.
+*/
+.capsule-reveal {
+  position: absolute; z-index: 30; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; visibility: hidden; pointer-events: none;
+}
+.reveal-glow {
+  position: absolute; left: 11%; top: 11%;
+  width: 78%; height: 77%; border-radius: 50%;
+  background: radial-gradient(circle, #fffbdff2 0%, #fff0b8c0 33%, #ffe9a200 70%);
+  opacity: 0; transform: scale(.5);
+}
+.reveal-shell {
+  position: absolute;
+  width: 32%;
+  height: 47.46%; /* 0.64 * 573 / 773 = 0.4746 */
+  top: 21%;
+  overflow: hidden;
+  filter: drop-shadow(0 8px 12px #9c6a4590);
+  opacity: 0;
+  transform-origin: center center;
+}
+.reveal-shell img {
+  position: absolute; top: 0;
+  width: 200%; height: 100%;
+  max-width: none;
+  object-fit: fill; /* pas de déformation : le conteneur a le bon ratio */
+}
+.reveal-shell-left {
+  left: 18%;
+  clip-path: inset(0 0 0 0 round 8px 0 0 8px);
+}
+.reveal-shell-left img { left: 0; }
+.reveal-shell-right {
+  right: 18%;
+  clip-path: inset(0 0 0 0 round 0 8px 8px 0);
+}
+.reveal-shell-right img { right: 0; }
+
+/* Le cadre conserve ses dimensions et sa position d'origine.
+   Seules les tailles de police sont augmentées. */
+.capsule-reveal .reward-result {
+  position: absolute; z-index: 1;
+  left: 15%; right: 15%; top: 31%; bottom: auto;
+  min-height: 26%; max-height: 40%;
+  padding: 8px;
+  border: 3px solid #ffe5a1; border-radius: 23px;
+  background: #fff8eaf5; box-shadow: 0 8px 25px #b6785166;
+  color: #99521f;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  gap: 4px;
+  font-size: clamp(22px, 3.8vw, 34px);
+  line-height: 1.05;
+  opacity: 0; transform: scale(.65);
+  overflow: hidden;
+}
+.capsule-reveal .reward-result strong {
+  font-size: 1.6em;
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.capsule-reveal .result-image {
+  width: 42%; max-width: 50%;
+  height: auto; max-height: 12vh; min-height: 0;
+  object-fit: contain;
+}
+
+/* Les moitiés commencent à leur place, sans se superposer. */
+/* Animations existantes conservées. */
+.machine-stage.playing .lever {
+  animation: lever-turn 1.35s ease-in-out both;
+}
+.machine-stage.playing .dome-balls .ball {
+  animation: ball-shake .17s ease-in-out 9 alternate;
+}
+.machine-stage.playing .falling-ball {
+  animation: ball-drop 1.65s cubic-bezier(.45, .05, .7, 1) .85s both;
+}
+.machine-stage.revealing .capsule-reveal {
+  visibility: visible;
+  animation: reveal-appear .2s both;
+}
+.machine-stage.revealing .reveal-glow {
+  animation: reveal-glow 1.05s ease-out .08s both;
+}
+.machine-stage.revealing .reveal-shell-left {
+  animation: shell-left-open 1.15s cubic-bezier(.18, .8, .24, 1) .05s both;
+}
+.machine-stage.revealing .reveal-shell-right {
+  animation: shell-right-open 1.15s cubic-bezier(.18, .8, .24, 1) .05s both;
+}
+.machine-stage.revealing .capsule-reveal .reward-result {
+  animation: reward-pop .65s cubic-bezier(.2, 1.35, .3, 1) .47s both;
+}
+@keyframes lever-turn {
+  0%, 100% { transform: rotate(0); }
+  22% { transform: rotate(80deg); }
+  48% { transform: rotate(175deg); }
+  70% { transform: rotate(270deg); }
+  85% { transform: rotate(360deg); }
+}
+@keyframes ball-shake {
+  from { translate: -5px 3px; rotate: -7deg; }
+  to { translate: 5px -4px; rotate: 7deg; }
+}
+@keyframes ball-drop {
+  0% { opacity: 0; transform: translate3d(0, -35%, 0) rotate(-20deg) scale(.92); }
+  14% { opacity: 1; transform: translate3d(0, -10%, 0) rotate(10deg) scale(.92); }
+  48% { opacity: 1; transform: translate3d(0, 45%, 0) rotate(110deg) scale(.88); }
+  74% { opacity: 1; transform: translate3d(0, 82%, 0) rotate(230deg) scale(.83); }
+  90% { opacity: 1; transform: translate3d(0, 86%, 0) rotate(250deg) scale(.82); }
+  100% { opacity: 0; transform: translate3d(0, 88%, 0) rotate(255deg) scale(.78); }
+}
+@keyframes result-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes reveal-appear {
+  from { opacity: 0; } to { opacity: 1; }
+}
+@keyframes reveal-glow {
+  0% { opacity: 0; transform: scale(.5); }
+  40% { opacity: 1; transform: scale(1.15); }
+  100% { opacity: .75; transform: scale(1); }
+}
+@keyframes shell-left-open {
+  0% { opacity: 0; transform: translate(0, 35%) scale(.25) rotate(0); }
+  18% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
+  100% { opacity: 1; transform: translate(-18%, 0) scale(1) rotate(-22deg); }
+}
+@keyframes shell-right-open {
+  0% { opacity: 0; transform: translate(0, 35%) scale(.25) rotate(0); }
+  18% { opacity: 1; transform: translate(0, 0) scale(1) rotate(0); }
+  100% { opacity: 1; transform: translate(18%, 0) scale(1) rotate(22deg); }
+}
+@keyframes reward-pop {
+  0% { opacity: 0; transform: scale(.5) translateY(20px); }
+  100% { opacity: 1; transform: scale(1) translateY(0); }
+}
+/* Invisible avant initialisation JS */
+#machine-stage { opacity: 0; visibility: hidden; pointer-events: none; }
+
+/* Réglages personnalisables de la carte de révélation. */
+.capsule-reveal .reward-result {
+  color: var(--gacha-reward-text-color, #99521f);
+  font-size: var(--gacha-reward-text-size, 34px);
+}
+.capsule-reveal .reward-result strong {
+  color: var(--gacha-reward-prize-color, #d27b2f);
+  font-size: var(--gacha-reward-prize-size, 54px);
+}
+
+/* CARTE DE RÉCOMPENSE : rectangle jaune uni de l'image de référence.
+   100 % CSS : pas de fichier image, la carte s'adapte à la scène. */
+.capsule-reveal .reward-result {
+  background: #f3c85b;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  text-shadow: none;
+  width: 76%;
+  left: 12%;
+  right: auto;
+  top: 31%;
+  bottom: auto;
+  min-height: 24%;
+  max-height: 43%;
+  padding: 3.5% 4%;
+  gap: clamp(2px, 0.5vw, 8px);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+.capsule-reveal .reward-result #result-name,
+.capsule-reveal .reward-result #result-prize {
+  max-width: 100%;
+  text-align: center;
+}
+.capsule-reveal .reward-result #result-name {
+  font-size: min(1em, 5vw);
+}
+.capsule-reveal .reward-result #result-prize {
+  font-size: min(var(--gacha-reward-prize-size, 54px), 8vw);
+}
+.capsule-reveal .reward-result .result-image {
+  flex-shrink: 1;
+  max-height: 10vh;
+}
+
+
+/* Bulle jaune ovale : forme de la référence (560 x 146), sans image.
+   border-radius 50% produit les extrémités arrondies de la bulle.
+   L'aspect-ratio maintient les proportions quand la largeur change. */
+.capsule-reveal .reward-result {
+  box-sizing: border-box;
+  width: 82%;
+  aspect-ratio: 560 / 146;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  left: 9%;
+  right: auto;
+  top: 34%;
+  bottom: auto;
+  padding: 2% 9%;
+  border: none;
+  border-radius: 50%;
+  background: #f1c657;
+  box-shadow: none;
+  text-shadow: none;
+  overflow: hidden;
+}
+
+/* Carte : image jaune fournie, incorporée au CSS pour fonctionner immédiatement.
+   Le champ FIELDS rewardCardImage peut la remplacer via StreamElements. */
+.capsule-reveal .reward-result {
+  background-color: transparent;
+  background-image: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAjAAAACSCAYAAABbuvCjAAAACXBIWXMAAAsTAAALEwEAmpwYAAAHW2lUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSLvu78iIGlkPSJXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQiPz4gPHg6eG1wbWV0YSB4bWxuczp4PSJhZG9iZTpuczptZXRhLyIgeDp4bXB0az0iQWRvYmUgWE1QIENvcmUgNy4xLWMwMDAgNzkuN2E3YTIzNiwgMjAyMS8wOC8xMi0wMDoyNToyMCAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RFdnQ9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZUV2ZW50IyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtbG5zOmRjPSJodHRwOi8vcHVybC5vcmcvZGMvZWxlbWVudHMvMS4xLyIgeG1sbnM6cGhvdG9zaG9wPSJodHRwOi8vbnMuYWRvYmUuY29tL3Bob3Rvc2hvcC8xLjAvIiB4bXA6Q3JlYXRlRGF0ZT0iMjAyNi0xMC0xMFQyMzowMjoyMCswODowMCIgeG1wOk1ldGFkYXRhRGF0ZT0iMjAyNi0xMC0xMFQyMzowMjoyMCswODowMCIgeG1wOk1vZGlmeURhdGU9IjIwMjYtMTAtMTBUMjM6MDI6MjArMDg6MDAiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6Y2Y4ZGE4ZmUtNTk1MS01NjQzLThiMTEtMzU2NTA5Yzk4ZTQ2IiB4bXBNTTpEb2N1bWVudElEPSJhZG9iZTpkb2NpZDpwaG90b3Nob3A6Yjc1NGY1ODgtNjk5Ni03NDQwLWE0ODItMTQyOTY2NTVlZDY5IiB4bXBNTTpPcmlnaW5hbERvY3VtZW50SUQ9InhtcC5kaWQ6Mzk2ODQzZGUtYTgyNC0zZDQ5LTk2NmUtMmNmODMzMTU3ZjE0IiBkYzpmb3JtYXQ9ImltYWdlL3BuZyIgcGhvdG9zaG9wOkNvbG9yTW9kZT0iMyIgcGhvdG9zaG9wOklDQ1Byb2ZpbGU9InNSR0IgSUVDNjE5NjYtMi4xIj4gPHhtcE1NOkhpc3Rvcnk+IDxyZGY6U2VxPiA8cmRmOmxpIHN0RXZ0OmFjdGlvbj0ic2F2ZWQiIHN0RXZ0Omluc3RhbmNlSUQ9InhtcC5paWQ6Mzk2ODQzZGUtYTgyNC0zZDQ5LTk2NmUtMmNmODMzMTU3ZjE0IiBzdEV2dDp3aGVuPSIyMDI2LTEwLTEwVDIzOjAyOjIwKzA4OjAwIiBzdEV2dDpzb2Z0d2FyZUFnZW50PSJBZG9iZSBQaG90b3Nob3AgMjIuNSAoV2luZG93cykiIHN0RXZ0OmNoYW5nZWQ9Ii8iLz4gPHJkZjpsaSBzdEV2dDphY3Rpb249ImRlcml2ZWQiIHN0RXZ0OnBhcmFtZXRlcnM9ImNvbnZlcnRlZCBmcm9tIGFwcGxpY2F0aW9uL3ZuZC5hZG9iZS5waG90b3Nob3AgdG8gaW1hZ2UvcG5nIi8+IDxyZGY6bGkgc3RFdnQ6YWN0aW9uPSJzYXZlZCIgc3RFdnQ6aW5zdGFuY2VJRD0ieG1wLmlpZDpjZjhkYThmZS01OTUxLTU2NDMtOGIxMS0zNTY1MDljOThlNDYiIHN0RXZ0OndoZW49IjIwMjYtMTAtMTBUMjM6MDI6MjArMDg6MDAiIHN0RXZ0OnNvZnR3YXJlQWdlbnQ9IkFkb2JlIFBob3Rvc2hvcCAyMi41IChXaW5kb3dzKSIgc3RFdnQ6Y2hhbmdlZD0iLyIvPiA8L3JkZjpTZXE+IDwveG1wTU06SGlzdG9yeT4gPHhtcE1NOkRlcml2ZWRGcm9tIHN0UmVmOmluc3RhbmNlSUQ9InhtcC5paWQ6Mzk2ODQzZGUtYTgyNC0zZDQ5LTk2NmUtMmNmODMzMTU3ZjE0IiBzdFJlZjpkb2N1bWVudElEPSJ4bXAuZGlkOjM5Njg0M2RlLWE4MjQtM2Q0OS05NjZlLTJjZjgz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");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  aspect-ratio: 560 / 146;
+}
+
+
+/* L'image du lot apparaît en GRAND sous la bulle, centrée.
+   On ne change ni le fond personnalisable ni le texte de la bulle. */
+.capsule-reveal .reward-result {
+  overflow: visible;
+  justify-content: center;
+}
+.capsule-reveal .reward-result .result-image {
+  position: absolute;
+  display: none;
+  width: 72%;
+  max-width: 72%;
+  height: 185%;
+  max-height: none;
+  min-height: 0;
+  left: 14%;
+  top: 105%;
+  bottom: auto;
+  object-fit: contain;
+  object-position: center top;
+  filter: drop-shadow(0 5px 9px rgba(75, 45, 55, .28));
+}
+.capsule-reveal .reward-result .result-image.has-image {
+  display: block;
+}

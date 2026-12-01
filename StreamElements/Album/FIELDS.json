@@ -1,0 +1,320 @@
+{
+  "workerUrl": {
+    "type": "text",
+    "label": "URL du Worker Cloudflare (https://...)",
+    "value": "",
+    "group": "Connexion Cloudflare"
+  },
+  "image1": {
+    "type": "image-input",
+    "label": "Image récompense 1",
+    "group": "Images"
+  },
+  "image2": {
+    "type": "image-input",
+    "label": "Image récompense 2",
+    "group": "Images"
+  },
+  "image3": {
+    "type": "image-input",
+    "label": "Image récompense 3",
+    "group": "Images"
+  },
+  "image4": {
+    "type": "image-input",
+    "label": "Image récompense 4",
+    "group": "Images"
+  },
+  "image5": {
+    "type": "image-input",
+    "label": "Image récompense 5",
+    "group": "Images"
+  },
+  "image6": {
+    "type": "image-input",
+    "label": "Image récompense 6",
+    "group": "Images"
+  },
+  "image7": {
+    "type": "image-input",
+    "label": "Image récompense 7",
+    "group": "Images"
+  },
+  "image8": {
+    "type": "image-input",
+    "label": "Image récompense 8",
+    "group": "Images"
+  },
+  "image9": {
+    "type": "image-input",
+    "label": "Image récompense 9",
+    "group": "Images"
+  },
+  "image10": {
+    "type": "image-input",
+    "label": "Image récompense 10",
+    "group": "Images"
+  },
+  "albumBackground": {
+    "type": "image-input",
+    "label": "albumBackground",
+    "group": "Album"
+  },
+  "giftBackground": {
+    "type": "image-input",
+    "label": "giftBackground",
+    "group": "Album"
+  },
+  "displayDuration": {
+    "type": "slider",
+    "label": "Durée affichage (secondes)",
+    "value": 15,
+    "min": 5,
+    "max": 15,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "giftSize": {
+    "type": "slider",
+    "label": "giftSize",
+    "value": 110,
+    "min": 60,
+    "max": 180,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "lockSize": {
+    "type": "slider",
+    "label": "lockSize",
+    "value": 40,
+    "min": 20,
+    "max": 70,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "titleSize": {
+    "type": "slider",
+    "label": "titleSize",
+    "value": 38,
+    "min": 20,
+    "max": 70,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "usernameSize": {
+    "type": "slider",
+    "label": "usernameSize",
+    "value": 25,
+    "min": 14,
+    "max": 50,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "progressSize": {
+    "type": "slider",
+    "label": "progressSize",
+    "value": 20,
+    "min": 10,
+    "max": 50,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "rewardTextSize": {
+    "type": "slider",
+    "label": "rewardTextSize",
+    "value": 14,
+    "min": 10,
+    "max": 40,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "rewardImageSize": {
+    "type": "slider",
+    "label": "rewardImageSize",
+    "value": 115,
+    "min": 30,
+    "max": 180,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "gridGapX": {
+    "type": "slider",
+    "label": "gridGapX",
+    "value": 14,
+    "min": 0,
+    "max": 60,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "gridGapY": {
+    "type": "slider",
+    "label": "gridGapY",
+    "value": 22,
+    "min": 0,
+    "max": 80,
+    "step": 1,
+    "group": "Personnalisation"
+  },
+  "titleOffsetX": {
+    "type": "slider",
+    "label": "title position X",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "titleOffsetY": {
+    "type": "slider",
+    "label": "title position Y",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "usernameOffsetX": {
+    "type": "slider",
+    "label": "username position X",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "usernameOffsetY": {
+    "type": "slider",
+    "label": "username position Y",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "progressOffsetX": {
+    "type": "slider",
+    "label": "progress position X",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "progressOffsetY": {
+    "type": "slider",
+    "label": "progress position Y",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "rewardNameOffsetX": {
+    "type": "slider",
+    "label": "rewardName position X",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "rewardNameOffsetY": {
+    "type": "slider",
+    "label": "rewardName position Y",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "rewardImageOffsetX": {
+    "type": "slider",
+    "label": "rewardImage position X",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "rewardImageOffsetY": {
+    "type": "slider",
+    "label": "rewardImage position Y",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "gridOffsetX": {
+    "type": "slider",
+    "label": "grid position X",
+    "value": 0,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "gridOffsetY": {
+    "type": "slider",
+    "label": "grid position Y",
+    "value": -8,
+    "min": -300,
+    "max": 300,
+    "step": 1,
+    "group": "Positions"
+  },
+  "albumTitleText": {
+    "type": "text",
+    "label": "albumTitleText",
+    "value": "💜 COLLECTION GACHA 💜",
+    "group": "Textes"
+  },
+  "collectionPrefixText": {
+    "type": "text",
+    "label": "collectionPrefixText",
+    "value": "Collection de",
+    "group": "Textes"
+  },
+  "progressLabelText": {
+    "type": "text",
+    "label": "progressLabelText",
+    "value": "récompenses",
+    "group": "Textes"
+  },
+  "albumTitleColor": {
+    "type": "colorpicker",
+    "label": "albumTitleColor",
+    "value": "#E6F7FF",
+    "group": "Couleurs"
+  },
+  "usernameColor": {
+    "type": "colorpicker",
+    "label": "usernameColor",
+    "value": "#FFFFFF",
+    "group": "Couleurs"
+  },
+  "progressColor": {
+    "type": "colorpicker",
+    "label": "progressColor",
+    "value": "#BDEAFF",
+    "group": "Couleurs"
+  },
+  "rewardNameColor": {
+    "type": "colorpicker",
+    "label": "rewardNameColor",
+    "value": "#FFFFFF",
+    "group": "Couleurs"
+  },
+  "rewardNameShadowColor": {
+    "type": "colorpicker",
+    "label": "rewardNameShadowColor",
+    "value": "#123D70",
+    "group": "Couleurs"
+  },
+  "previewAlbum": {
+    "type": "checkbox",
+    "label": "Album de test",
+    "value": false,
+    "group": "Personnalisation"
+  }
+}

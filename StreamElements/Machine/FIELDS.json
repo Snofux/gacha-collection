@@ -1,0 +1,320 @@
+{
+  "machineImage": {
+    "type": "image-input",
+    "label": "1 — Image machine Gacha.png",
+    "value": "",
+    "group": "Images de la machine"
+  },
+  "capsuleImage": {
+    "type": "image-input",
+    "label": "2 — Image Boule gacha.png",
+    "value": "",
+    "group": "Images de la machine"
+  },
+  "openingCapsuleImage": {
+    "type": "image-input",
+    "label": "🎁 Image de la grosse capsule qui s’ouvre",
+    "value": "",
+    "group": "Images de la machine"
+  },
+  "leverImage": {
+    "type": "image-input",
+    "label": "3 — Image levier machine gacha.png",
+    "value": "",
+    "group": "Images de la machine"
+  },
+  "chuteImage": {
+    "type": "image-input",
+    "label": "4 — Image fond distributeur boule gacha.png",
+    "value": "",
+    "group": "Images de la machine"
+  },
+  "animationSeconds": {
+    "type": "number",
+    "label": "Délai avant ouverture de la capsule (secondes)",
+    "value": 2.7,
+    "group": "Animation",
+    "min": 2.6,
+    "max": 3,
+    "step": 0.1
+  },
+  "lot1": {
+    "type": "text",
+    "label": "Récompense 1 — Nom",
+    "value": "Surprise !",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent1": {
+    "type": "number",
+    "label": "Récompense 1 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image1": {
+    "type": "image-input",
+    "label": "Récompense 1 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot2": {
+    "type": "text",
+    "label": "Récompense 2 — Nom",
+    "value": "Bonus",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent2": {
+    "type": "number",
+    "label": "Récompense 2 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image2": {
+    "type": "image-input",
+    "label": "Récompense 2 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot3": {
+    "type": "text",
+    "label": "Récompense 3 — Nom",
+    "value": "Cadeau",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent3": {
+    "type": "number",
+    "label": "Récompense 3 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image3": {
+    "type": "image-input",
+    "label": "Récompense 3 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot4": {
+    "type": "text",
+    "label": "Récompense 4 — Nom",
+    "value": "Jackpot",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent4": {
+    "type": "number",
+    "label": "Récompense 4 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image4": {
+    "type": "image-input",
+    "label": "Récompense 4 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot5": {
+    "type": "text",
+    "label": "Récompense 5 — Nom",
+    "value": "Mystère",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent5": {
+    "type": "number",
+    "label": "Récompense 5 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image5": {
+    "type": "image-input",
+    "label": "Récompense 5 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot6": {
+    "type": "text",
+    "label": "Récompense 6 — Nom",
+    "value": "Récompense 6",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent6": {
+    "type": "number",
+    "label": "Récompense 6 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image6": {
+    "type": "image-input",
+    "label": "Récompense 6 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot7": {
+    "type": "text",
+    "label": "Récompense 7 — Nom",
+    "value": "Récompense 7",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent7": {
+    "type": "number",
+    "label": "Récompense 7 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image7": {
+    "type": "image-input",
+    "label": "Récompense 7 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot8": {
+    "type": "text",
+    "label": "Récompense 8 — Nom",
+    "value": "Récompense 8",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent8": {
+    "type": "number",
+    "label": "Récompense 8 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image8": {
+    "type": "image-input",
+    "label": "Récompense 8 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot9": {
+    "type": "text",
+    "label": "Récompense 9 — Nom",
+    "value": "Récompense 9",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent9": {
+    "type": "number",
+    "label": "Récompense 9 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image9": {
+    "type": "image-input",
+    "label": "Récompense 9 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "lot10": {
+    "type": "text",
+    "label": "Récompense 10 — Nom",
+    "value": "Récompense 10",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "percent10": {
+    "type": "number",
+    "label": "Récompense 10 — Probabilité (%)",
+    "value": 10,
+    "group": "🎁 Personnalisation des récompenses",
+    "min": 1,
+    "max": 100,
+    "step": 1
+  },
+  "image10": {
+    "type": "image-input",
+    "label": "Récompense 10 — Image personnalisée",
+    "value": "",
+    "group": "🎁 Personnalisation des récompenses"
+  },
+  "twitchRewardTitle": {
+    "type": "text",
+    "label": "Nom exact de la récompense Twitch",
+    "value": "Machine Gacha",
+    "group": "Déclenchement Twitch"
+  },
+  "ballsSound": {
+    "type": "sound-input",
+    "label": "🔊 Son des boules qui bougent",
+    "value": "",
+    "group": "Bruitages Gacha"
+  },
+  "openingSound": {
+    "type": "sound-input",
+    "label": "✨ Son de la capsule qui s’ouvre",
+    "value": "",
+    "group": "Bruitages Gacha"
+  },
+  "soundVolume": {
+    "type": "slider",
+    "label": "🔉 Volume des bruitages (%)",
+    "value": 32,
+    "min": 0,
+    "max": 100,
+    "step": 1,
+    "group": "Bruitages Gacha"
+  },
+  "rewardTextColor": {
+    "type": "colorpicker",
+    "label": "🎨 Couleur du texte du gagnant",
+    "value": "#99521f",
+    "group": "📝 Carte de récompense"
+  },
+  "rewardTextSize": {
+    "type": "slider",
+    "label": "🔠 Taille du texte du gagnant (px)",
+    "value": 34,
+    "min": 12,
+    "max": 65,
+    "step": 1,
+    "group": "📝 Carte de récompense"
+  },
+  "rewardPrizeColor": {
+    "type": "colorpicker",
+    "label": "🎨 Couleur du nom de la récompense",
+    "value": "#d27b2f",
+    "group": "📝 Carte de récompense"
+  },
+  "rewardPrizeSize": {
+    "type": "slider",
+    "label": "🔠 Taille du nom de la récompense (px)",
+    "value": 54,
+    "min": 14,
+    "max": 90,
+    "step": 1,
+    "group": "📝 Carte de récompense"
+  },
+  "rewardCardImage": {
+    "type": "image-input",
+    "label": "🖼️ Image de fond de la carte de récompense",
+    "value": "",
+    "group": "📝 Carte de récompense"
+  },
+  "workerUrl": {
+    "type": "text",
+    "label": "URL du Worker Cloudflare (https://...)",
+    "value": "",
+    "group": "Connexion Cloudflare"
+  }
+}
